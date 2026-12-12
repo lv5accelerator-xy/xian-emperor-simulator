@@ -1,5 +1,7 @@
 # 天子蒙尘：献帝模拟器
 
+**简体中文** | [English](README.en.md)
+
 [![Release check](https://github.com/lv5accelerator-xy/xian-emperor-simulator/actions/workflows/release-check.yml/badge.svg?branch=main)](https://github.com/lv5accelerator-xy/xian-emperor-simulator/actions/workflows/release-check.yml)
 
 扮演汉献帝刘协，在汉末危局中以奏报、诏令、外交与军略维系汉室的纯前端策略游戏。浏览器本地运行，无需安装、无需联网服务。
