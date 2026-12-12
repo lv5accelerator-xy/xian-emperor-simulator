@@ -2308,8 +2308,19 @@
       "saveSchemaVersion", { value: SAVE_SCHEMA_VERSION, enumerable: true, writable: false });
   }
 
+  // Imported files are untrusted, and many panels render saved text through innerHTML.
+  // Legitimate save text never contains angle brackets, so swap them for full-width
+  // look-alikes before anything is written to storage.
+  function stripMarkup(value) {
+    if (typeof value === "string") return value.replace(/</g, "\uFF1C").replace(/>/g, "\uFF1E");
+    if (Array.isArray(value)) return value.map(stripMarkup);
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [stripMarkup(key), stripMarkup(item)]));
+    return value;
+  }
+
   function restoreFullSave(bundle) {
-    if (bundle?.format !== "xian-emperor-full-save" || !bundle.stores || Array.isArray(bundle.stores) || !validateSave(bundle.stores[SAVE_KEY])) {
+    const stores = bundle?.stores && typeof bundle.stores === "object" && !Array.isArray(bundle.stores) ? stripMarkup(bundle.stores) : null;
+    if (bundle?.format !== "xian-emperor-full-save" || !stores || !validateSave(stores[SAVE_KEY])) {
       showToast("恢复失败：不是有效的完整存档。", "error");
       return false;
     }
@@ -2318,11 +2329,11 @@
     try {
       // Observe the header only; existing validation and migration decisions remain unchanged.
       lastImportedSchema = Object.freeze({ present: Object.prototype.hasOwnProperty.call(bundle, "saveSchemaVersion"), value: bundle.saveSchemaVersion ?? null });
-      const shortStore = bundle.stores["xian_emperor_short_challenges_v230"], gameId = bundle.stores[SAVE_KEY].createdAt;
+      const shortStore = stores["xian_emperor_short_challenges_v230"], gameId = stores[SAVE_KEY].createdAt;
       const importedShort = shortStore?.active?.gameCreatedAt === gameId || (Array.isArray(shortStore?.results) && shortStore.results.some(item => item.gameCreatedAt === gameId && !item.archivedByCoreImport));
-      const restored = migrateSave(bundle.stores[SAVE_KEY], importedShort);
+      const restored = migrateSave(stores[SAVE_KEY], importedShort);
       const values = new Map(PORTABLE_STORAGE_KEYS.map(key => [key, key === SAVE_KEY ? JSON.stringify(restored) :
-        Object.prototype.hasOwnProperty.call(bundle.stores, key) ? JSON.stringify(bundle.stores[key]) : null]));
+        Object.prototype.hasOwnProperty.call(stores, key) ? JSON.stringify(stores[key]) : null]));
       PORTABLE_STORAGE_KEYS.forEach(key => previous.set(key, localStorage.getItem(key)));
       if (window.XianSaveBackups?.captureBeforeReplacement?.("恢复或导入前") === false) return false;
       importing = true;
@@ -2518,12 +2529,12 @@
     const record = records[scenario.id];
     el["scenario-preview"].innerHTML = `
       <div><span>当前剧本 · ${escapeHtml(scenario.difficulty)}</span><strong>${escapeHtml(scenario.name)}</strong></div>
-      <div><p>${escapeHtml(scenario.summary)}</p><div class="scenario-preview-meta"><span>${scenario.maxTurns} 个月</span><span>${scenario.startYear} 年开局</span><span>${record?.attempts || 0} 次记录</span></div></div>
+      <div><p>${escapeHtml(scenario.summary)}</p><div class="scenario-preview-meta"><span>${scenario.maxTurns} 个月</span><span>${scenario.startYear} 年开局</span><span>${escapeHtml(Number(record?.attempts) || 0)} 次记录</span></div></div>
       <div class="scenario-challenge"><b>历史挑战｜${escapeHtml(scenario.challenge?.title || "存续")}</b>　${escapeHtml(scenario.challenge?.description || "坚持至剧本结束。")}</div>`;
     el["scenario-records"].innerHTML = (DATA.scenarios || []).map(item => {
       const itemRecord = records[item.id];
       const classes = ["scenario-record-badge", itemRecord?.completed ? "complete" : "", item.id === scenario.id ? "current" : ""].filter(Boolean).join(" ");
-      return `<span class="${classes}">${item.startYear} ${itemRecord?.completed ? "✓" : "·"} ${itemRecord?.bestScore ? `最高 ${itemRecord.bestScore}` : "未完成"}</span>`;
+      return `<span class="${classes}">${item.startYear} ${itemRecord?.completed ? "✓" : "·"} ${itemRecord?.bestScore ? `最高 ${escapeHtml(itemRecord.bestScore)}` : "未完成"}</span>`;
     }).join("");
   }
 

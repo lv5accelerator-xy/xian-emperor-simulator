@@ -147,7 +147,7 @@
   }
   function saveState() { try { storageWrite("setItem", STORE_KEY, JSON.stringify(state)); } catch (error) { console.warn("人物记忆保存失败", error); } }
   function readCore() { try { const value = JSON.parse(localStorage.getItem(CORE_KEY) || "null"); return value?.stats ? value : null; } catch (_) { return null; } }
-  function escapeHtml(value) { return window.XianCommandCenter?.escapeHtml?.(value) || String(value ?? ""); }
+  function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]); }
 
   window.XianCharacterMemory = Object.freeze({
     getState: () => JSON.parse(JSON.stringify(state)),

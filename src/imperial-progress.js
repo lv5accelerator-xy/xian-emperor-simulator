@@ -524,7 +524,7 @@
   }
 
   function renderCharacterArchive() {
-    return `<div class="character-archive">${DATA.arcs.map(arc => { const state = progress.session.arcProgress?.[arc.id] || { stage: 0, affinity: 0 }; const collected = progress.profile.memories.includes(arc.memory); return `<article class="${collected ? "complete" : ""}"><span>${escapeHtml(arc.portrait)}</span><div><strong>${escapeHtml(arc.name)}｜${escapeHtml(arc.title)}</strong><p>${state.stage} / ${arc.chapters.length} 章 · 本局倾向 ${Number(state.affinity || 0) >= 1 ? "同道" : Number(state.affinity || 0) < 0 ? "疏离" : "未定"}</p><small>${collected ? `已收藏：${escapeHtml(arc.memory)}` : `完成后收藏：${escapeHtml(arc.memory)}`}</small></div></article>`; }).join("")}</div>`;
+    return `<div class="character-archive">${DATA.arcs.map(arc => { const state = progress.session.arcProgress?.[arc.id] || { stage: 0, affinity: 0 }; const collected = progress.profile.memories.includes(arc.memory); return `<article class="${collected ? "complete" : ""}"><span>${escapeHtml(arc.portrait)}</span><div><strong>${escapeHtml(arc.name)}｜${escapeHtml(arc.title)}</strong><p>${escapeHtml(state.stage)} / ${arc.chapters.length} 章 · 本局倾向 ${Number(state.affinity || 0) >= 1 ? "同道" : Number(state.affinity || 0) < 0 ? "疏离" : "未定"}</p><small>${collected ? `已收藏：${escapeHtml(arc.memory)}` : `完成后收藏：${escapeHtml(arc.memory)}`}</small></div></article>`; }).join("")}</div>`;
   }
 
   function renderCollectionArchive() {
