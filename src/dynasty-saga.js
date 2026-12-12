@@ -71,7 +71,7 @@
       return `<div><span>连续大战役 · ${completed} / ${CHAPTERS.length}</span><strong>汉祚长卷正在进行</strong><p>下一章：${escapeHtml(chapter?.name || "历史危局")}。历史印记会小幅影响开局。</p></div><button type="button" data-saga-launch="continue">继续长卷</button><button type="button" data-saga-launch="abandon" class="saga-text-button">改玩单章</button>`;
     }
     if (profile.completedAt) {
-      return `<div><span>连续大作战</span><strong>汉祚长卷已经入史</strong><p>上次完成 ${profile.chapters.length} 章，总评 ${profile.finalScore || 0}。可再次挑战不同路线。</p></div><button type="button" data-saga-launch="new">重启长卷</button>`;
+      return `<div><span>连续大作战</span><strong>汉祚长卷已经入史</strong><p>上次完成 ${escapeHtml(profile.chapters.length)} 章，总评 ${escapeHtml(Number(profile.finalScore) || 0)}。可再次挑战不同路线。</p></div><button type="button" data-saga-launch="new">重启长卷</button>`;
     }
     return `<div><span>v2.0.0 连续大作战</span><strong>汉祚长卷</strong><p>依次经历 189、195、196、200 与 220 年。前章只留下有限历史印记，不会滚雪球。</p></div><button type="button" data-saga-launch="new">开始长卷</button>`;
   }
@@ -248,7 +248,7 @@
 
   function sagaSummary(value) {
     const routes = [...new Set(value.chapters.map(item => item.routeName))];
-    return `从洛阳孤灯至禅代前夜，你完成了 ${value.chapters.length} 段历史危局，走过${routes.join("、")}等道路。长卷总评 ${value.finalScore}，每一章的得失都在后一章留下有限而真实的回声。`;
+    return `从洛阳孤灯至禅代前夜，你完成了 ${value.chapters.length} 段历史危局，走过${escapeHtml(routes.join("、"))}等道路。长卷总评 ${escapeHtml(Number(value.finalScore) || 0)}，每一章的得失都在后一章留下有限而真实的回声。`;
   }
 
   function renderTab() {
@@ -260,7 +260,7 @@
     }).join("");
     const legacyList = profile.legacies.map(item => LEGACIES[item.id]).filter(Boolean);
     return `
-      <div class="saga-overview"><div><span>${profile.completedAt ? "长卷已完成" : profile.active ? "长卷进行中" : "尚未开始"}</span><strong>${profile.finalTitle || `${profile.chapters.length} / ${CHAPTERS.length} 章`}</strong></div><p>${profile.completedAt ? sagaSummary(profile) : "每章按自身规则重新开局，只继承最近三项小幅历史印记，避免数值滚雪球。"}</p></div>
+      <div class="saga-overview"><div><span>${profile.completedAt ? "长卷已完成" : profile.active ? "长卷进行中" : "尚未开始"}</span><strong>${escapeHtml(profile.finalTitle || `${profile.chapters.length} / ${CHAPTERS.length} 章`)}</strong></div><p>${profile.completedAt ? sagaSummary(profile) : "每章按自身规则重新开局，只继承最近三项小幅历史印记，避免数值滚雪球。"}</p></div>
       <div class="saga-timeline">${chapters}</div>
       <section class="saga-legacies"><h3>历史印记</h3>${legacyList.length ? legacyList.map(item => `<article><span>${item.name}</span><p>${item.text}</p></article>`).join("") : '<p>完成第一章后才会形成印记。</p>'}</section>
       <div class="saga-tab-actions">${profile.active ? '<button type="button" data-saga-tab-action="continue">继续当前长卷</button>' : '<button type="button" data-saga-tab-action="new">开始一轮新长卷</button>'}</div>`;
@@ -299,7 +299,7 @@
   function defaultProfile() { return { version: 1, active: false, currentIndex: 0, chapters: [], legacies: [], chapterGameIds: [], pendingScenarioId: null, startedAt: null, completedAt: null, finalScore: 0, finalTitle: "" }; }
   function loadProfile() { try { const value = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); return { ...defaultProfile(), ...(value || {}), chapters: Array.isArray(value?.chapters) ? value.chapters : [], legacies: Array.isArray(value?.legacies) ? value.legacies : [], chapterGameIds: Array.isArray(value?.chapterGameIds) ? value.chapterGameIds : [] }; } catch (_) { return defaultProfile(); } }
   function saveProfile() { try { storageWrite("setItem", STORE_KEY, JSON.stringify(profile)); } catch (error) { console.warn("汉祚长卷保存失败", error); } }
-  function escapeHtml(value) { return window.XianCommandCenter?.escapeHtml?.(value) || String(value ?? ""); }
+  function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]); }
 
   window.XianDynastySaga = Object.freeze({
     chapters: CHAPTERS.slice(),

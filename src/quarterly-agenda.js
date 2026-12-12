@@ -366,7 +366,7 @@
     const overlay = document.createElement("div");
     overlay.id = "quarterly-history-overlay";
     overlay.className = "quarterly-history-overlay";
-    overlay.innerHTML = `<section role="dialog" aria-modal="true" aria-labelledby="quarterly-history-title"><header><div><span class="section-kicker">御前施政录</span><h2 id="quarterly-history-title">历季得失</h2></div><button type="button" data-close aria-label="关闭">×</button></header><div>${state.history.map(item => `<article class="${item.success ? "success" : "failure"}"><span>第 ${item.cycle} 季</span><div><strong>${esc(item.title)} · ${item.success ? "有成" : "未竟"}</strong><p>${esc(item.result)}</p></div><b>${item.progress}%</b></article>`).join("") || "<p>尚无结算记录。</p>"}</div></section>`;
+    overlay.innerHTML = `<section role="dialog" aria-modal="true" aria-labelledby="quarterly-history-title"><header><div><span class="section-kicker">御前施政录</span><h2 id="quarterly-history-title">历季得失</h2></div><button type="button" data-close aria-label="关闭">×</button></header><div>${state.history.map(item => `<article class="${item.success ? "success" : "failure"}"><span>第 ${esc(item.cycle)} 季</span><div><strong>${esc(item.title)} · ${item.success ? "有成" : "未竟"}</strong><p>${esc(item.result)}</p></div><b>${esc(item.progress)}%</b></article>`).join("") || "<p>尚无结算记录。</p>"}</div></section>`;
     overlay.addEventListener("click", event => { if (event.target === overlay || event.target.closest?.("[data-close]")) overlay.remove(); });
     document.body.appendChild(overlay);
   }

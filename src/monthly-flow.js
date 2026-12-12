@@ -207,7 +207,7 @@
   function loadStore() { try { return { ...defaultStore(), ...(JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {}) }; } catch (_) { return defaultStore(); } }
   function saveStore() { try { storageWrite("setItem", STORE_KEY, JSON.stringify(store)); } catch (error) { console.warn("月度流程设置保存失败", error); } }
   function readCore() { try { const value = (window.XianEmperorGame?.peekState || window.XianEmperorGame?.getState)?.() || JSON.parse(localStorage.getItem(CORE_KEY) || "null"); return value?.stats ? value : null; } catch (_) { return null; } }
-  function escapeHtml(value) { return window.XianCommandCenter?.escapeHtml?.(value) || String(value ?? ""); }
+  function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]); }
 
   window.XianMonthlyFlow = Object.freeze({
     buildChoiceImpact,

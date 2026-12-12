@@ -159,7 +159,7 @@
   function loadState() { try { const value = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); return { ...defaultState(), ...(value || {}), active: Array.isArray(value?.active) ? value.active : [], history: Array.isArray(value?.history) ? value.history : [] }; } catch (_) { return defaultState(); } }
   function saveState() { try { storageWrite("setItem", STORE_KEY, JSON.stringify(state)); } catch (error) { console.warn("山河印记保存失败", error); } }
   function readCore() { try { const value = JSON.parse(localStorage.getItem(CORE_KEY) || "null"); return value?.stats ? value : null; } catch (_) { return null; } }
-  function escapeHtml(value) { return window.XianCommandCenter?.escapeHtml?.(value) || String(value ?? ""); }
+  function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]); }
 
   window.XianWorldMarks = Object.freeze({
     getState: () => JSON.parse(JSON.stringify(state)),
