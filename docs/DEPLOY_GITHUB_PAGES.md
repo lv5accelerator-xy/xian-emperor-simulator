@@ -1,110 +1,20 @@
-# 部署到 GitHub Pages
+# GitHub Pages 部署与核对
 
-## 1. 解压项目
+[在线试玩](https://lv5accelerator-xy.github.io/xian-emperor-simulator/) 直接由 GitHub Pages 从 `main` 的仓库根目录发布，不需要构建。现有设置为 **Deploy from a branch → main → /(root)**；日常维护不用重新设置 Pages，也不要在 GitHub 网页上全选上传本地目录。
 
-解压后进入：
+## 合并前
 
-```text
-xian-emperor-simulator（仓库根目录）
-```
-
-确认里面直接有：
+1. 在开发分支调整需要的文件，按[维护说明](../CONTRIBUTING.md)运行检查并开 PR。保持 `index.html`、`styles.css`、`src/`、`assets/` 与 `.nojekyll` 在原路径。线上版本仍来自 `main`。
+2. 如果是正式发新版本，用下列命令预览；产品版本以 `src/data.js` 为准。审查预览后再执行实际版本更新，核对页面、缓存参数、README 和版本记录的变更。**仅修改文档或忽略规则不必升版本。**
 
 ```text
-index.html
-styles.css
-src
+node scripts/bump-version.cjs <新版本> --notes-file <说明文件> --dry-run
+node scripts/check.cjs
+node scripts/check-doc-links.cjs
 ```
 
-## 2. 上传正确内容
+3. 等 PR 的 [Release check](../.github/workflows/release-check.yml)结果；合并和上线由负责人决定。历史 ZIP 继续留在 `history/`，不随日常维护迁移或删除。详见[历史包迁移与版本管理](RELEASE_MIGRATION.md)。
 
-进入 GitHub 仓库：
+## 合并后
 
-```text
-Add file → Upload files
-```
-
-打开本项目文件夹，按 `Ctrl + A` 选中里面的全部文件与文件夹，再拖进上传页面。
-
-不要只拖最外层文件夹，否则会多套一层目录。
-
-正确仓库结构：
-
-```text
-仓库根目录/
-├─ index.html
-├─ styles.css
-├─ src/
-│  ├─ data.js
-│  ├─ game.js
-│  ├─ imperial-progress-data.js
-│  ├─ imperial-progress.js
-│  └─ imperial-progress.css
-├─ patch-notes/
-└─ .nojekyll
-```
-
-## 3. 开启 Pages
-
-```text
-Settings → Pages
-```
-
-选择：
-
-```text
-Source: Deploy from a branch
-Branch: main
-Folder: /(root)
-```
-
-点击 `Save`。
-
-## 4. 等待部署
-
-进入：
-
-```text
-Actions
-```
-
-看到 `pages build and deployment` 变成绿色对勾后，网站即可访问。
-
-## 5. 更新游戏
-
-修改本地文件后推送到 `main`，GitHub Pages会自动重新部署。每次正式更新应同步修改：
-
-- `src/data.js` 内的版本号
-- `index.html` 的标题、页脚和资源查询参数（例如 `?v=1.0.0`）
-- `CHANGELOG.md` 与对应的 `patch-notes/v版本号.txt`
-- `.github/workflows/release-check.yml` 的预期版本号
-
-资源查询参数用于让浏览器及时获取新文件；若玩家仍看到旧页面，可先强制刷新一次。
-
-## 6. 常见问题
-
-### 打开是404
-
-检查 `index.html` 是否位于仓库根目录，而不是某个子文件夹内。
-
-### 页面有样式但按钮不工作
-
-检查：
-
-```text
-src/data.js
-src/game.js
-```
-
-是否都上传成功，并保持原目录结构。
-
-### 朋友没有你的存档
-
-这是正常的。每个玩家的存档保存在自己的浏览器中，互相独立。
-
-玩家可以用顶部“导出”生成完整 JSON 存档包，再在另一台设备使用“导入”。v1.0.0 以来的完整存档会连同军团、政议、御前方略和收藏一起迁移。
-
-
-## 维护工具
-
-产品版本以src/data.js为准。发布前先执行scripts/bump-version.cjs的--dry-run审查同步计划，再按已确认的说明更新；该工具不会修改规则版本、schema或存储键。完整操作与历史包处理见[发布迁移说明](RELEASE_MIGRATION.md)。
+看仓库 Actions 的 Pages 部署是否完成，再打开试玩页确认页脚版本和菜单可用。若仍显示旧版本，先等待部署完成，再强制刷新；若按钮或样式异常，检查刚改动的静态资源路径和浏览器控制台。不要为了刷新版本清除站点数据：玩家进度在浏览器里，换设备或浏览器前可用游戏的「导出」保存 JSON。
