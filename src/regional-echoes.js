@@ -224,7 +224,7 @@
     const echo = active[0];
     const options = echo.phase === "decision" ? getResolutionOptions(echo) : [];
     const status = echo.phase === "forming" ? `第 ${echo.dueTurn} 月送达御前` : echo.phase === "watch" ? `已处置 · 第 ${echo.dueTurn} 月见后报` : "本月须作处置";
-    slot.innerHTML = `<section class="regional-echo ${echo.phase}"><header><div><span>山河回响 · ${esc(echo.cityName)}</span><strong>${esc(echo.title)}</strong></div><small>${status}${active.length > 1 ? ` · 另有 ${active.length - 1} 项` : ""}</small></header><p>${esc(echo.text)}</p>${options.length ? `<div>${options.map(option => renderOption(echo, option)).join("")}</div>` : ""}</section>`;
+    slot.innerHTML = `<section class="regional-echo ${esc(echo.phase)}"><header><div><span>山河回响 · ${esc(echo.cityName)}</span><strong>${esc(echo.title)}</strong></div><small>${status}${active.length > 1 ? ` · 另有 ${active.length - 1} 项` : ""}</small></header><p>${esc(echo.text)}</p>${options.length ? `<div>${options.map(option => renderOption(echo, option)).join("")}</div>` : ""}</section>`;
     slot.querySelectorAll("[data-echo-option]").forEach(button => button.addEventListener("click", () => resolveEcho(button.dataset.echoId, button.dataset.echoOption)));
   }
 

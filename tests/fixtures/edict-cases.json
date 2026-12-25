@@ -4132,6 +4132,753 @@
           "treasuryCost": 2
         }
       }
+    },
+    {
+      "id": "R01",
+      "group": "否定与撤军",
+      "text": "令曹操不进军宛城",
+      "note": "否定进军不能派兵",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "令曹操不进军宛城"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "group": "否定与撤军",
+      "text": "令曹操不讨伐张绣，不攻打宛城",
+      "note": "两句都是否定",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "令曹操不讨伐张绣",
+          "不攻打宛城"
+        ],
+        "warnings": [
+          "已排除 2 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 2 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "group": "否定与撤军",
+      "text": "朕决意不讲和",
+      "note": "否定讲和",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "朕决意不讲和"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "group": "否定与撤军",
+      "text": "不向曹操求和",
+      "note": "介词加人名隔开的否定",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "不向曹操求和"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "group": "否定与撤军",
+      "text": "莫攻打许都",
+      "note": "莫",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "莫攻打许都"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "group": "否定与撤军",
+      "text": "别攻打许都",
+      "note": "别",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "别攻打许都"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "group": "否定与撤军",
+      "text": "休要进军宛城",
+      "note": "休要",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "休要进军宛城"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "group": "否定与撤军",
+      "text": "切莫讨伐曹操",
+      "note": "切莫",
+      "desired": {
+        "hasEffectiveOrder": false,
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "generic"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "",
+        "hasEffectiveOrder": false,
+        "ignoredClauses": [
+          "切莫讨伐曹操"
+        ],
+        "warnings": [
+          "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。"
+        ],
+        "blocked": true,
+        "cityOrder": [],
+        "orders": [],
+        "preview": {
+          "ok": false,
+          "reason": "已排除 1 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "group": "否定与撤军",
+      "text": "不日进军宛城",
+      "note": "含“不、别”等字但仍是命令",
+      "desired": {
+        "hasEffectiveOrder": true,
+        "blocked": false,
+        "orders": [
+          "attack"
+        ],
+        "cityOrder": [
+          "wan"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "不日进军宛城",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "wan"
+        ],
+        "orders": [
+          "attack"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "group": "否定与撤军",
+      "text": "不断增援许都",
+      "note": "含“不、别”等字但仍是命令",
+      "desired": {
+        "hasEffectiveOrder": true,
+        "blocked": false,
+        "orders": [
+          "support"
+        ],
+        "cityOrder": [
+          "xudu"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "不断增援许都",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "xudu"
+        ],
+        "orders": [
+          "support"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "group": "否定与撤军",
+      "text": "分别攻打宛城",
+      "note": "含“不、别”等字但仍是命令",
+      "desired": {
+        "hasEffectiveOrder": true,
+        "blocked": false,
+        "orders": [
+          "attack"
+        ],
+        "cityOrder": [
+          "wan"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "分别攻打宛城",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "wan"
+        ],
+        "orders": [
+          "attack"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "group": "否定与撤军",
+      "text": "寸步不让坚守许都",
+      "note": "含“不、别”等字但仍是命令",
+      "desired": {
+        "hasEffectiveOrder": true,
+        "blocked": false,
+        "orders": [
+          "defend"
+        ],
+        "cityOrder": [
+          "xudu"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "寸步不让坚守许都",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "xudu"
+        ],
+        "orders": [
+          "defend"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "group": "否定与撤军",
+      "text": "讨伐不进贡者",
+      "note": "含“不、别”等字但仍是命令",
+      "desired": {
+        "hasEffectiveOrder": true,
+        "blocked": false,
+        "orders": [
+          "attack"
+        ],
+        "cityOrder": []
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military",
+          "diplomacy"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "讨伐不进贡者",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [],
+        "orders": [
+          "attack"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "group": "否定与撤军",
+      "text": "从许都撤军",
+      "note": "撤军未写去向，须拦下并提示",
+      "desired": {
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "从许都撤军",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [
+          "请写明撤往哪座城，例如“从许都撤军回洛阳”。"
+        ],
+        "blocked": true,
+        "cityOrder": [
+          "xudu"
+        ],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请写明撤往哪座城，例如“从许都撤军回洛阳”。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "group": "否定与撤军",
+      "text": "令曹操从宛城撤军",
+      "note": "撤军未写去向，须拦下并提示",
+      "desired": {
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [
+          "cao_cao"
+        ],
+        "targetDisposition": {
+          "cao_cao": "positive"
+        },
+        "effectiveText": "令曹操从宛城撤军",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [
+          "请写明撤往哪座城，例如“从宛城撤军回许都”。"
+        ],
+        "blocked": true,
+        "cityOrder": [
+          "wan"
+        ],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请写明撤往哪座城，例如“从宛城撤军回许都”。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R16",
+      "group": "否定与撤军",
+      "text": "许都守军撤兵",
+      "note": "撤军未写去向，须拦下并提示",
+      "desired": {
+        "blocked": true
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "许都守军撤兵",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [
+          "请写明撤往哪座城，例如“从许都撤军回洛阳”。"
+        ],
+        "blocked": true,
+        "cityOrder": [
+          "xudu"
+        ],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请写明撤往哪座城，例如“从许都撤军回洛阳”。",
+          "actionCost": 1
+        }
+      }
+    },
+    {
+      "id": "R17",
+      "group": "否定与撤军",
+      "text": "令曹操从宛城撤军回许都",
+      "note": "起点在前、去向在后",
+      "desired": {
+        "blocked": false,
+        "orders": [
+          "advance"
+        ],
+        "cityOrder": [
+          "wan",
+          "xudu"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [
+          "cao_cao"
+        ],
+        "targetDisposition": {
+          "cao_cao": "positive"
+        },
+        "effectiveText": "令曹操从宛城撤军回许都",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "wan",
+          "xudu"
+        ],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R18",
+      "group": "否定与撤军",
+      "text": "令曹操回许都从宛城撤军",
+      "note": "倒装时起点提前",
+      "desired": {
+        "blocked": false,
+        "cityOrder": [
+          "wan",
+          "xudu"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [
+          "cao_cao"
+        ],
+        "targetDisposition": {
+          "cao_cao": "positive"
+        },
+        "effectiveText": "令曹操回许都从宛城撤军",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "wan",
+          "xudu"
+        ],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R19",
+      "group": "否定与撤军",
+      "text": "向许都退兵",
+      "note": "去向写在动词前",
+      "desired": {
+        "blocked": false,
+        "cityOrder": [
+          "xudu"
+        ]
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [],
+        "targetDisposition": {},
+        "effectiveText": "向许都退兵",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [
+          "xudu"
+        ],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "group": "否定与撤军",
+      "text": "令曹操退兵",
+      "note": "未提城池，照旧",
+      "desired": {
+        "blocked": false,
+        "cityOrder": []
+      },
+      "differences": [],
+      "observed": {
+        "categories": [
+          "military"
+        ],
+        "targets": [
+          "cao_cao"
+        ],
+        "targetDisposition": {
+          "cao_cao": "positive"
+        },
+        "effectiveText": "令曹操退兵",
+        "hasEffectiveOrder": true,
+        "ignoredClauses": [],
+        "warnings": [],
+        "blocked": false,
+        "cityOrder": [],
+        "orders": [
+          "advance"
+        ],
+        "preview": {
+          "ok": false,
+          "reason": "请先裁决本月奏报，草稿可以保留。",
+          "actionCost": 1,
+          "treasuryCost": 5
+        }
+      }
     }
   ]
 }

@@ -11,12 +11,45 @@
     ["diplomacy", /遣使|派使|派遣使者|出使|修好|通好|讲和|求和|结盟|盟约|会盟|同盟|联盟|外援|牵制|贡赋|进贡|朝贡|输贡|纳贡|援军|救援|救应|勤王|奉表|互市|通商|停战|罢兵|休兵|议和|送质|质子/],
     ["appease", /安抚|嘉奖|褒奖|赏赐|犒赏|犒劳|慰劳|抚慰|信任|赐宴|军务便宜/],
   ];
-  const negation = /不得|不可|不许|不准|不要|不再|不予|勿|毋|禁止|严禁|无需|不必|停止|暂停|暂缓|取消|拒绝|不应|不宜|不该|未必|并非|并不|暂不|非朕|不(?:练兵|出兵|任命|加封|赈济|进贡|奉表|结盟|驰援|增兵|支援|援助|镇守|守住|保卫|撤军|撤兵|退兵|赏赐|犒赏|册封|擢升|运送)/;
+  const negation = /不得|不可|不许|不准|不要|不再|不予|勿|毋|禁止|严禁|无需|不必|停止|暂停|暂缓|取消|拒绝|不应|不宜|不该|未必|并非|并不|暂不|非朕|无须/;
   // 双重否定与提醒是肯定：“不得不赈济”“勿忘赈济”。先去掉这些说法再判断否定。
-  const affirmingIdioms = /不得不|不可不|不能不|不敢不|勿忘|毋忘|莫忘|不忘/g;
+  const affirmingIdioms = /不得不|不可不|不能不|不敢不|不会不|勿忘|毋忘|莫忘|不忘/g;
   // 转述与传闻不是朕的命令：“闻曹操欲出兵”“传言董承密令”。
   const hearsay = /^(?:闻|听闻|据闻|风闻|传闻|传言|有人言|据报|探报)/;
-  const ignored = clause => hearsay.test(clause) || negation.test(clause.replace(affirmingIdioms, ""));
+  // “不／莫／别／休＋政务动词”一律是否定，动词直接取自上面的识别词表，新增近义词时不必另行登记否定形式。
+  // 中间只允许助词（“不再进攻”）与“介词＋人名城名”（“不向曹操求和”），因此“不日进军”“不断增援”“分别攻打”仍是命令；
+  // 动词后接“者、的”是在说人，不是否定：“讨伐不进贡者”。
+  const names = () => [...(window.GAME_DATA?.characters || []).map(item => item.name),
+    ...[...(window.XIAN_STRATEGY_DATA?.cities || []), ...(window.XIAN_STRATEGY_DATA?.lords || [])].flatMap(item => [item.name, ...(item.aliases || [])]), "朝廷", "诸侯", "外镇"].filter(Boolean);
+  let negatedVerb = null, negatedVerbNames = "";
+  function negatesVerb(clause) {
+    const nameList = names().join("|");
+    if (!negatedVerb || nameList !== negatedVerbNames) {
+      const verbs = [...patterns.map(([, pattern]) => pattern.source), "共讨|合攻|运送"].join("|");
+      const helper = "再|去|要|得|用|需|须|想|愿|欲|会|能|敢|肯|打算|准备|继续|轻易|贸然|擅自|主动|进行|共同|派人|派|遣";
+      negatedVerb = new RegExp(`(?:(?<![无莫])不|莫|(?<![分特个告离区辨送级类另性识])别|休)(?:${helper}|(?:向|对|与|从|自|往|在|给|为|替|派|遣|令|命|让|使)(?:${nameList})){0,3}(?:${verbs})(?!者|的)`);
+      negatedVerbNames = nameList;
+    }
+    return negatedVerb.test(clause);
+  }
+  const ignored = clause => {
+    if (hearsay.test(clause)) return true;
+    const plain = clause.replace(affirmingIdioms, "");
+    return negation.test(plain) || negatesVerb(plain);
+  };
+  // “从宛城撤军”只写了离开哪里。下游把句中最后一座城当作目的地，不拦下就会反把军队派往宛城。
+  // 返回缺少去向的那座城；写明“撤军回许都”“退往许都”“向许都退兵”或没有提到城池时返回 null。
+  function withdrawalWithoutDestination(text) {
+    const verb = /撤军|撤兵|退兵|班师|移师/.exec(text);
+    if (!verb) return null;
+    const cities = (window.XIAN_STRATEGY_DATA?.cities || []).map(city => ({ name: city.name, pattern: `(?:${(city.aliases || [city.name]).join("|")})` }));
+    const before = text.slice(0, verb.index), after = text.slice(verb.index + verb[0].length);
+    if (cities.some(city => new RegExp(city.pattern).test(after.replace(new RegExp(`离开${city.pattern}`, "g"), "")) || new RegExp(`(?:回|至|到|往|向|抵)${city.pattern}`).test(before))) return null;
+    // 离动词最近的那座城才是要离开的：“坚守许都，从宛城撤军”指宛城。
+    const last = city => Math.max(-1, ...[...before.matchAll(new RegExp(city.pattern, "g"))].map(match => match.index));
+    const nearest = cities.filter(city => new RegExp(city.pattern).test(text)).sort((a, b) => last(b) - last(a))[0];
+    return nearest?.name || null;
+  }
   // 同一句里用“并且”“同时”或“并＋褒贬动词”连接的几件事分开判断褒贬，如“褒奖荀彧并问罪董承”。
   // 只在“并”后紧跟褒贬动词时拆开，“并州”“并力讨伐”“并非”都不拆。
   const subClauses = clause => clause.split(/并且|同时|并(?=褒|奖|嘉|赏|赐|拜|任|加封|问罪|罢免|黜|斥责|削|追责|讨伐|征讨)/).filter(Boolean);
@@ -51,6 +84,8 @@
     if (ignoredClauses.length) warnings.push(`已排除 ${ignoredClauses.length} 句否定、存疑或转述的话；如需禁止某事，请使用事件或对应行动处理。`);
     if (categories.length > 2) warnings.push("一份圣旨最多办理两类政务，请拆成多次行动。" );
     if (substantiveOrders.length > 1) warnings.push("一份圣旨只指定一种军略行动，请将进攻、补给或停战分开下达。" );
+    const leaving = withdrawalWithoutDestination(effectiveText);
+    if (leaving) warnings.push(`请写明撤往哪座城，例如“从${leaving}撤军回${leaving === "许都" ? "洛阳" : "许都"}”。`);
     // 受命出兵的一方记为 positive，但不算“褒奖”，不与被讨伐者构成褒贬混杂。
     const actors = new Set(characters.filter(character => targets.includes(character.id) && policyClauses.some(clause => actor(clause, character.name))).map(character => character.id));
     const dispositions = Object.entries(targetDisposition).filter(([id]) => !actors.has(id)).map(([, value]) => value);
@@ -58,7 +93,7 @@
     if (mixedTargets) warnings.push("褒奖与问罪对象请分开拟旨，避免承办对象混淆。" );
     const maxTargets = treaty ? 3 : 2;
     if (targets.length > maxTargets) warnings.push(treaty ? "共同盟约最多列明三方。" : "一份圣旨最多明确处分两名人物，请将其他对象分开办理。" );
-    const blocked = !currentTargets.ok || categories.length > 2 || substantiveOrders.length > 1 || mixedTargets || targets.length > maxTargets || !affirmative.length;
+    const blocked = !currentTargets.ok || categories.length > 2 || substantiveOrders.length > 1 || mixedTargets || Boolean(leaving) || targets.length > maxTargets || !affirmative.length;
     return { categories: categories.length ? categories : ["generic"], targets, targetDisposition,
       effectiveText, ignoredClauses, warnings, blocked, labels: (categories.length ? categories : ["generic"]).map(id => labels[id]) };
   }
