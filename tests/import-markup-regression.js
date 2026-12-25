@@ -23,6 +23,24 @@ const records = JSON.parse(h.localStorage.getItem("xian_emperor_scenario_records
 assert.equal(records.jianan_196.bestScore, "＜img src=x onerror=\"alert(1)\"＞", "angle brackets become full-width look-alikes");
 assert.deepEqual(plain(h.api.getState()).turn, bundle.stores[CORE_KEY].turn, "core still restores");
 
+// 只换尖括号挡不住引号：拼进 class="…" 的存档字段必须转义，否则引号能闭合属性、塞进 onfocus 之类的事件代码。
+const attribute = 'x" tabindex="0" autofocus onfocus="alert(1)';
+const quoted = plain(before.api.getState());
+const challengeIds = before.window.XianShortChallenges.getChallenges().map(item => item.id);
+const tabs = [], a = harness({ xian_emperor_short_challenges_v230: JSON.stringify({ version: 1, best: Object.fromEntries(challengeIds.map(id => [id, { medal: attribute }])) }) }, .73);
+a.window.XianCommandCenter.registerTab = tab => tabs.push(tab);
+a.loadMechanics(); a.mount("short-challenges"); a.flush();
+const shortHtml = tabs.find(tab => tab.id === "short-runs").render();
+assert.ok(shortHtml.includes("onfocus=&quot;"), "imported medal reaches the short-run card");
+assert.ok(!shortHtml.includes('onfocus="'), "imported medal cannot break out of the class attribute");
+
+const echoStore = { version: 2, gameCreatedAt: quoted.createdAt, echoes: [{ id: "e", cityId: "xudu", cityName: "许都", title: "t", text: "t", phase: attribute, dueTurn: 9, severity: 1 }] };
+const e = ready({ [CORE_KEY]: JSON.stringify(quoted), xian_emperor_regional_echoes_v2120: JSON.stringify(echoStore) });
+e.node("continue-game-btn").click(); e.node("regional-echo-slot"); e.window.XianRegionalEchoes.syncFromCore(); e.flush();
+const echoHtml = String(e.node("regional-echo-slot").innerHTML);
+assert.ok(echoHtml.includes("onfocus=&quot;"), "imported echo phase reaches the panel");
+assert.ok(!echoHtml.includes('onfocus="'), "imported echo phase cannot break out of the class attribute");
+
 const src = path.resolve(__dirname, "../src");
 const fallback = /window\.XianCommandCenter\?\.escapeHtml\?\.\(value\)\s*\|\|\s*String\(value/;
 const weak = fs.readdirSync(src).filter(name => name.endsWith(".js") && fallback.test(fs.readFileSync(path.join(src, name), "utf8")));
